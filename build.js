@@ -12,7 +12,7 @@ const test = process.argv.includes('--test');
 const coreId = require('crypto').createHash('sha1').update(core).digest('hex').slice(0, 10);
 // a short id of exactly these sources, for the version label: any change to the page or the engine changes it
 const buildId = require('crypto').createHash('sha1').update(page).update(core).digest('hex').slice(0, 4);
-// the two typefaces, inlined so the page asks no other site for anything and a saved copy looks the same
+// the two typefaces, inlined so the page asks no other site for fonts and a saved copy looks the same
 const font = (file, family, weights) => `@font-face{font-family:'${family}';font-style:normal;font-weight:${weights};font-display:swap;src:url(data:font/woff2;base64,${fs.readFileSync(path.join(__dirname, 'src', 'fonts', file)).toString('base64')}) format('woff2')}`;
 const fonts = font('ChivoMono-latin.woff2', 'Chivo Mono', '100 700') + font('Unbounded-latin.woff2', 'Unbounded', '200 900');
 let out = page.replace('/*FONTS*/', () => fonts).replace('/*CORE*/', () => core).replace('/*COREID*/', coreId).replace('/*BUILDID*/', buildId);
