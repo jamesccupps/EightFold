@@ -19,6 +19,9 @@ let out = page.replace('/*FONTS*/', () => fonts).replace('/*CORE*/', () => core)
 const a = out.indexOf('/*TEST-HOOK-BEGIN*/'), b = out.indexOf('/*TEST-HOOK-END*/');
 if (a < 0 || b < a) throw new Error('test hook markers not found in src/page.html');
 out = test ? out.replace('/*TEST-HOOK-BEGIN*/\n', '').replace('/*TEST-HOOK-END*/\n', '') : out.slice(0, a) + out.slice(b + '/*TEST-HOOK-END*/\n'.length);
+// the visit counter belongs only on the published page: from file:// or localhost Cloudflare refuses its report, and the
+// browser suites rightly fail on that console error
+if (test) out = out.replace(/<!-- Cloudflare Web Analytics -->.*<!-- End Cloudflare Web Analytics -->\n/, '');
 const dest = test ? path.join(__dirname, 'test', 'browser', 'build.html') : path.join(__dirname, 'index.html');
 fs.writeFileSync(dest, out);
 console.log('built', path.relative(__dirname, dest), fs.statSync(dest).size, 'bytes');
